@@ -335,3 +335,125 @@ console.log(arr25.length);
 let [,[cc1,,[cc2]],s1]=arr25;console.log(cc1,cc2,s1);
 
 //!Object 
+//* create 
+let obj1={
+  id:1,
+  fname:"ritika",
+  isLoggedIn:true,
+  havingLaptop:null,
+  accountNO:87985648034784948476743,
+  greet:function(){
+    console.log("goodmorning")
+  }
+}
+console.log(obj1);
+
+
+//*read
+console.log(obj1.fname);
+console.log(obj1["greet"]);
+
+console.log(obj1["accountNO"]);
+//? why we need square brackets if we already have  dot operator 
+// we can iterate objects only using for in loop
+for (let  i in obj1)
+{
+  console.log(i,obj1[i]);
+  console.log(i,obj1.i);//**iska mtlb hai obj1 mei i  name ka koi  key present ase upr bhi obj1.fname fname ka koi key present hai ya nhi but there it was present so it give value but here obj1.i there is no key present so undefined .
+
+}
+//*update and also adding a new property 
+obj1.havinglaptop="yes"
+obj1.fname="sharma";
+console.log(obj1.fname);
+console.log(obj1);
+
+//*delete
+delete(obj1.accountNO);
+console.log(obj1);
+
+//!OBJECT PROPERTIES
+let obj2={id:1,fname:"hjj",lname:"sharma"};
+let keys=(Object.keys(obj2));
+console.log(keys);
+console.log(Object.values(obj2));
+
+console.log(Object.entries(obj2));//it will change every key valu pair element into single aaray as a nested array  //!objet to array
+let obj3=Object.fromEntries([['lname','sharma'],['id',1]]);
+console.log(obj3); //!array to object
+  
+
+//! "this keyword"
+// ?this refers to always window object present in browser as a object.
+let phone=89778765;
+let user1={
+  fname:"ritika",
+  lname:"sharma",
+  phone,
+  getfullname:function(){ //!here if we use normal function we then "this" will point to current object .
+    console.log(this);
+    console.log(this.fname,this.lname,this.phone);
+
+
+  },
+  getEmail(){ //?it will be the same key and value 
+console.log(`${this.fname}${this.lname}@gmail.com`);
+
+  }
+}
+user1.getfullname();
+user1.getEmail();
+
+// let user2={
+//   fname:"ritika",
+//   lname:"sharma",
+//   getfullname:()=>{//!here if we are using arrow function inside object and use "this" then it will point to window object of a browser .
+//     console.log(this);
+//     console.log(this.fname,this.lname);
+    
+
+//   }
+// }
+// user1.getfullname();
+
+
+//!Constructor Function :used to create objects 
+//?class Constuctor
+class Student1{
+  constructor(x,y)
+  {
+this.id=x;
+this.name=y
+}
+
+getStudentname(){
+  console.log(`this is a ${this.name}`)
+}
+}
+let st1=new Student1(1,"clark") //?new create a object
+console.log(st1);
+console.log(st1.getStudentname);
+
+
+
+//!call, apply and bind 
+let user3={
+  fname:"ram",
+  age:"25",
+  designation:"SE",
+  printDetails:function(state,country){
+    console.log(`${this.fname}` + "state is"+ state+country);
+
+  }
+}
+user4={
+  fname:"rahul",
+  age:"26",
+  designation:"web dev",
+}
+// user3.printDetails.call(user4,"delhi");
+
+user3.printDetails.apply(user4,["delhi,India"]);
+
+
+
