@@ -1,1 +1,0 @@
-// Calculate sum and rectangle of area 

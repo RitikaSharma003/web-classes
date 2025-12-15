@@ -177,10 +177,9 @@ function findvowelandcons(str) {
   let consonantcount = 0;
 
   str = str.toLowerCase();
- str=str.replace(/ /g,'');
+  str = str.replace(/ /g, "");
 
-
-console.log(str);
+  console.log(str);
   for (let i = 0; i < str.length; i++) {
     if (vowels.includes(str[i])) {
       vowelcount++;
@@ -194,125 +193,192 @@ console.log(str);
 }
 console.log(findvowelandcons(" hello  world 67"));
 
-
-function calculateFactor(inputno)
-{
-  let result=[];
-  if(inputno<1)
-  {
+function calculateFactor(inputno) {
+  let result = [];
+  if (inputno < 1) {
     throw new Error("input num should be greater than zero ");
-
   }
-  for(let i=1;i<inputno;i++)
-  {if(inputno%i==0)
-  {    console.log(i);
-    result.push(i);
-
-
-  }
-else{
-  console.log(i,"is not a factor");
-
-}
-
+  for (let i = 1; i < inputno; i++) {
+    if (inputno % i == 0) {
+      console.log(i);
+      result.push(i);
+    } else {
+      console.log(i, "is not a factor");
+    }
   }
   console.log(inputno);
   return result;
 }
 console.log(calculateFactor(6));
 
-
-
-//chaecking prime no 
-function isPrime(n)
-{
-  for(let i=2;i<n;i++)
-  {
-    if(n%i==0)
-    {
-      return  "it is not a prime";
+//chaecking prime no
+function isPrime(n) {
+  for (let i = 2; i < n; i++) {
+    if (n % i == 0) {
+      return "it is not a prime";
+    } else {
+      return "it is a prime no ";
     }
-      else{
-return "it is a prime no "
-      }
-    
   }
 }
 console.log(isPrime(7));
 
-
-function countWords(sentence){
+function countWords(sentence) {
   console.log(sentence);
-   const splittedsentence=sentence.split(' ');
-   console.log(splittedsentence);
-   const nonemptylength= splittedsentence.filter((element)=>element!=''
-
-    )
-    console.log(nonemptylength);
-    return nonemptylength.length;
-
+  const splittedsentence = sentence.split(" ");
+  console.log(splittedsentence);
+  const nonemptylength = splittedsentence.filter((element) => element != "");
+  console.log(nonemptylength);
+  return nonemptylength.length;
 }
-console.log(countWords("ritika    is a looser in every thing ." ));
+console.log(countWords("ritika    is a looser in every thing ."));
 
-
-
-
-function converttofahrenheit(temp)
-{
-  return (temp*9/5)+32;
-
-
+function converttofahrenheit(temp) {
+  return (temp * 9) / 5 + 32;
 }
 converttofahrenheit(37);
 console.log(converttofahrenheit(37));
 
+function generatepyramid(inputno) {
+  for (let i = 1; i <= inputno; i++) {
+    let linecontent = "";
+    for (let space = 1; space <= inputno - i; space++) {
+      linecontent = linecontent + " ";
+    }
+    for (let count = 1; count <= i; count++) {
+      linecontent = linecontent + count;
+    }
 
-function generatepyramid(inputno)
-{
-  for(let i=1;i<=inputno;i++)
-  {
-    
-    let linecontent="";
-for(let space=1;space<=inputno-i;space++)
-{
-  linecontent=linecontent+" ";
-
-}
-for(let count=1;count<=(i);count++)
-{
-  linecontent=linecontent+count;
-}
-
-for(let reverse=i-1;reverse>=1;reverse--)
-{
-  linecontent=linecontent+reverse;
-}
-console.log(linecontent);
+    for (let reverse = i - 1; reverse >= 1; reverse--) {
+      linecontent = linecontent + reverse;
+    }
+    console.log(linecontent);
   }
-  
-
 }
 generatepyramid(5);
 
-
-
-function countocuurences(inputstring)
-{
-  let result=[];
-inputstring=inputstring.toLowerCase();
-
-  for(let  i=1;i<=inputstring.length;i++)
-  {
-    if(!result[inputstring[i]])
-    {
-      result[inputstring[i]]=0;
-
+function countocuurences(inputstring) {
+  let result = [];
+  inputstring = inputstring.toLowerCase();
+  inputstring = inputstring.replace(/ /g, "");
+  for (let i = 0; i < inputstring.length; i++) {
+    if (!result[inputstring[i]]) {
+      result[inputstring[i]] = 0;
     }
 
-    result[inputstring[i]]=result[inputstring[i]]+1;
+    result[inputstring[i]] = result[inputstring[i]] + 1;
+  }
+  return result;
+}
+console.log(countocuurences("hi how are you "));
+
+// Reduce function
+function countocuurences2(inputstring) {
+  inputstring = inputstring.toLowerCase();
+  inputstring = inputstring.split("");
+  const result = inputstring.reduce((acc, char) => {
+    console.log(char);
+    if (!acc[char]) {
+      acc[char] = 0;
+    }
+    acc[char] = acc[char] + 1;
+    return acc;
+  }, {});
+
+  console.log(result);
+}
+countocuurences2("hi how are you");
+
+// checking alphabetical order
+
+console.log("a".charCodeAt(0));
+
+// function  isStringAlphabteicalOrder(inputString){
+//   inputString=inputString.replace(/ /g,'');
+//   for(let i=0;i<inputString.length;i++)
+//   {
+//     if(inputString[i]>inputString[i+1])
+//     {
+//       return false;
+//     }
+
+//   }
+//   return true;
+
+// }
+// console.log(isStringAlphabteicalOrder("aac ghei"));
+
+// anagrams string
+function anagrams(str1, str2) {
+  if (str1.length !== str2.length) {
+    return false;
+  }
+
+  const charstr1 = {};
+
+  for (let values of str1) {
+    if (!charstr1[values]) charstr1[values] = 0;
+    charstr1[values] = charstr1[values] + 1;
+  }
+  console.log(charstr1);
+
+  const charstr2 = {};
+
+  for (let values of str2) {
+    if (!charstr2[values]) charstr2[values] = 0;
+    charstr2[values] = charstr2[values] + 1;
+  }
+  console.log(charstr2);
+
+  for (let key in charstr1) {
+    if (charstr1[key] !== charstr2[key]) return false;
+  }
+  return true;
+}
+console.log(anagrams("pooas", "spool"));
+
+// write a program that transpose a given matrix
+
+function transposematrix(matrix) {
+  console.log(matrix);
+  let result = [];
+  console.log(numberofrows, numberofcolumns);
+  const numberofrows = matrix.length;
+  const numberofcolumns = matrix[0].length;
+
+  for(let i=0;i<numberofrows;i++)
+  {
+    console.log(matrix[i]);
 
   }
-  return (result);
-
+  return result;
 }
-console.log(countocuurences("ritika sharma"))
+
+const matrix = [
+  [4, 5, 6],
+  [1, 2, 3],
+];
+
+
+function perfectcheckerno(num)
+{
+  const proeprno=[];
+  for(let i=1;i<num;i++)
+  {
+    if(num%i===0)
+    proeprno.push(i);
+
+  }
+
+  let sum=0;
+  proeprno.forEach((element)=>{
+    sum=sum+element;
+
+  })
+
+return sum===num;
+}
+
+
+
+console.log(perfectcheckerno(5));

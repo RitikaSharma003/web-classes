@@ -457,3 +457,87 @@ user3.printDetails.apply(user4,["delhi,India"]);
 
 
 
+
+//Promises
+// let p1=new Promise((resolve,reject)=>{ //?function name promise resolver
+// if(1>2){
+//   resolve("hellowrold");
+
+// }
+// else{
+//   reject("wrong");
+// }
+// });
+
+// p1.then((resolve)=>{
+// console.log(resolve);
+
+// })
+// p1.catch((err)=>{
+// console.log(err)
+// })
+// p1.finally(()=>{
+// console.log("promise executed ")
+// })
+
+
+// function getTodos(){
+//   const url=fetch("https://jsonplaceholder.typicode.com/todos")
+
+
+//   .then((response)=>{
+
+
+// let t=response.json();
+// t.then((data)=>{console.log(data);
+//   displayTodo(data);
+//   // console.log(data.title);
+// t.catch((error)=>{
+// console.log("error");
+
+// })
+// })
+
+//   })
+//   .catch((err)=>{
+//     console.log("rejectd",err);
+
+//   })
+// }
+// getTodos();
+
+
+
+
+
+// function displayTodo(todos)
+// {
+  
+//   todos.forEach((todo=>{
+//     console.log(todo.title)
+//   }))
+// }
+
+//! Async and Await
+async function getdata(){
+const url="https://jsonplaceholder.typicode.com/photos";
+
+response=await fetch(url);
+console.log(response);
+
+const data=await response.json();
+console.log(data);
+displayphotos(data);
+
+
+}
+getdata();
+
+
+function displayphotos(photos)
+{
+photos.forEach((photo)=>{
+  console.log(photo.title);
+  
+})
+}
